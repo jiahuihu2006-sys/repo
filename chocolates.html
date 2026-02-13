@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Will You be My Valentine?</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+
+</body>
+<body class="hearts">
+
+  <main class="site-main">
+    <h1>Chocolates</h1>
+    <p style="text-align:center; max-width:600px; margin:0.5rem auto; color:#754043;">some chocolates for my pretty boy :3 🍫</p>
+    <img src="./cute_chocolates.jpg" class="cats" alt="chocolates">
+    <!-- Interactive box of chocolates -->
+    <section class="choco-section" style="max-width:760px;margin:1rem auto;padding:0 1rem;">
+      <div class="choco-grid" aria-label="Box of chocolates">
+        <button class="chocolate" data-message="mwah!!" aria-label="Chocolate 1">❤</button>
+        <button class="chocolate" data-message="520 ♥" aria-label="Chocolate 2">❤</button>
+        <button class="chocolate" data-message="in every single happy memory, you're in them all" aria-label="Chocolate 3">❤</button>
+        <button class="chocolate" data-message="you're my red string of fate❣" aria-label="Chocolate 4">❤</button>
+        <button class="chocolate" data-message="chuuuu" aria-label="Chocolate 5">❤</button>
+        <button class="chocolate" data-message="i love you" aria-label="Chocolate 6">❤</button>
+        <button class="chocolate" data-message="let's have many more valentines together" aria-label="Chocolate 7">❤</button>
+        <button class="chocolate" data-message=" forever yours" aria-label="Chocolate 8">❤</button>
+      </div>
+
+      <div style="text-align:center;margin-top:1rem;">
+        <a href="yes.html" class="back">back</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal for chocolate messages -->
+  <div id="choco-modal" class="choco-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="choco-modal-content">
+      <button class="choco-close" aria-label="Close">✕</button>
+      <p id="choco-message"></p>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const modal = document.getElementById('choco-modal');
+      const msgEl = document.getElementById('choco-message');
+      const closeBtn = modal.querySelector('.choco-close');
+
+      function showMessage(text){
+        msgEl.textContent = text;
+        modal.setAttribute('aria-hidden', 'false');
+        modal.style.display = 'flex';
+        closeBtn.focus();
+      }
+
+      function hideModal(){
+        modal.setAttribute('aria-hidden', 'true');
+        modal.style.display = 'none';
+      }
+
+      document.querySelectorAll('.chocolate').forEach(btn => {
+        btn.addEventListener('click', () => showMessage(btn.dataset.message));
+      });
+
+      closeBtn.addEventListener('click', hideModal);
+      modal.addEventListener('click', (e) => { if(e.target === modal) hideModal(); });
+      document.addEventListener('keydown', (e) => { if(e.key === 'Escape') hideModal(); });
+    })();
+  </script>
+
+  <footer class="site-footer">a little box of chocolates — enjoy! 🍫</footer>
+</body>
+</html>
