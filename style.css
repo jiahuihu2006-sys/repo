@@ -1,0 +1,187 @@
+html {
+    height: 100%;
+    width: 100%;
+}
+
+h1{
+    color: #C97B84;
+    font-size: 3rem;
+    text-align: center;
+}
+
+h2{
+    color: #754043;
+    font-size: 2rem;
+    text-align: center;
+}
+
+h3{
+    color: #FF8896;
+    font-size: 1.75rem;
+    text-align: center;
+}
+
+h4{
+    color: #FFA8A9;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+body{
+    background-color: #FFDEE3;
+}
+
+.cats{
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0.75rem;
+}
+
+.answerbuttons{
+    text-align: center;
+    word-spacing: 20px;
+}
+
+.links{
+    text-decoration: none;
+    color: #FF6F77;
+    font-size: 1.5rem;
+    padding: 15px 26px;
+    border: 2px solid #FF6F77;
+    border-radius: 5px;
+    background-color: #FFBBC1;
+    display: inline-block;
+    width: 180px;
+    text-align: center;
+}
+
+.back{
+    text-decoration: none;
+    color: #FF6F77;
+    font-size: 1rem;
+    padding: 6px 10px;
+    border: 1px solid #FF6F77;
+    border-radius: 4px;
+    background-color: #FFBBC1;
+    display: inline-block;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+a:hover{
+    background-color: #C00000;
+    color: #FFFFFF;
+    border: 2px solid #754043;
+}
+
+/* Valentine's themed border for JPG images */
+img[src$=".jpg"], .cats {
+    border: 6px solid transparent;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    background-clip: padding-box;
+    border-image: linear-gradient(45deg, #FF6F77 0%, #FFA8A9 50%, #FFD1D4 100%) 1;
+    background: linear-gradient(180deg, #FFF7F8 0%, rgba(255,255,255,0.6) 100%);
+}
+
+/* Heart-pattern background for pages that use the `hearts` class on <body> */
+body.hearts {
+    background-color: #FFDEE3;
+    /* inline SVG data-URI for reliable display in Chrome */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%23FF6F77' fill-opacity='0.08' d='M32 56s-22-17-22-26a11 11 0 0 1 22 0 11 11 0 0 1 22 0c0 9-22 26-22 26z'/></svg>");
+    background-repeat: repeat;
+    /* slightly denser but still subtle */
+    background-size: 140px 140px;
+    background-position: 0 0;
+    /* slow drifting animation to add subtle motion */
+    animation: heart-drift 40s linear infinite;
+}
+
+@keyframes heart-drift {
+    0% { background-position: 0 0; }
+    50% { background-position: 40px 40px; }
+    100% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.hearts { animation: none; }
+}
+
+/* Chocolates grid and modal */
+.choco-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    justify-items:center;
+    align-items:center;
+}
+.chocolate{
+    width:68px;
+    height:68px;
+    border-radius:12px;
+    background: radial-gradient(circle at 30% 25%, #ffd7d9 0%, #ffb6bc 20%, #b45a59 60%);
+    border: 2px solid rgba(0,0,0,0.06);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    font-size:24px;
+    color:#7a232b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.chocolate:active, .chocolate:focus{ transform: translateY(2px) scale(0.98); box-shadow: 0 4px 8px rgba(0,0,0,0.12); outline:none; }
+
+.choco-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background: rgba(0,0,0,0.25);
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+.choco-modal-content{
+    background: white;
+    padding:20px 22px;
+    border-radius:10px;
+    max-width:480px;
+    width:90%;
+    box-shadow:0 12px 30px rgba(0,0,0,0.18);
+    text-align:center;
+    color:#6b2329;
+}
+.choco-close{
+    position:absolute;
+    right:12px;
+    top:12px;
+    background:transparent;
+    border:none;
+    font-size:18px;
+    cursor:pointer;
+}
+
+@media (max-width:520px){
+    .choco-grid{ grid-template-columns:repeat(2,1fr); gap:12px; }
+}
+
+/* Site header and footer */
+.site-header{
+    max-width:960px;
+    margin:0.75rem auto;
+    padding:0 1rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.site-title{ color:#C97B84; font-weight:700; text-decoration:none; font-size:1.25rem; }
+.site-nav{ display:flex; gap:12px; }
+.site-nav a{ text-decoration:none; color:#FF6F77; padding:8px 12px; border-radius:6px; background:#FFEDF0; border:1px solid rgba(0,0,0,0.03); }
+.site-nav a:hover{ background:#FF6F0F; color:#fff; }
+.site-main{ max-width:840px; margin:0 auto; padding:0 1rem 2rem; }
+.site-footer{ text-align:center; color:#A04455; padding:1rem 0; font-size:0.95rem; }
