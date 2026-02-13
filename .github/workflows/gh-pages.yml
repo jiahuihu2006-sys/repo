@@ -1,8 +1,13 @@
+
 name: Deploy Valentines site to GitHub Pages
 
 on:
   push:
     branches: [ main, master ]
+
+# Ensure the workflow token can push to the repository
+permissions:
+  contents: write
 
 jobs:
   deploy:
@@ -11,7 +16,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
